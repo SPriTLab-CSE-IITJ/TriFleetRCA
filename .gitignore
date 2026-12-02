@@ -13,3 +13,12 @@ arxiv.tgz
 paper/references_tricalrag.bib
 paper/gen/extracted.bib
 paper/gen/extracted.bib
+
+# v2 data: kept local until release
+snapshots/
+labels/
+results/
+graded/
+audit/
+paper/gen/
+rca_log.jsonl
