@@ -22,3 +22,9 @@ graded/
 audit/
 paper/gen/
 rca_log.jsonl
+
+# run logs and local outputs
+*.log
+energy/
+v2_out.tgz
+FINISH.sh
