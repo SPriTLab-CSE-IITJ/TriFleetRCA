@@ -10,6 +10,32 @@ approve. Nothing is executed automatically and no evidence leaves the host.
 A *site* is one location with its own cluster and its own logs. A *fleet* is
 many such sites operated by one team. This is the per-site component.
 
+Paper: [arXiv:2609.23766](https://arxiv.org/abs/2609.23766)
+
+## Versions
+
+The preprint above describes the first version. This repository holds the
+second, which is not a tuning update: it corrects a validity defect in the
+first.
+
+In the first version each trial ran in a namespace whose name encoded the
+injected fault, so the fault name appeared in alert text and event messages
+inside the evidence the model retrieved. The reported accuracy therefore partly
+measured the model reading the label rather than diagnosing the cluster. **The
+first version's accuracy figures and its ordering of retrieval scopes should not
+be quoted as current.** They are not comparable to anything measured here: the
+fault corpus, the number of trials and the grading all changed as well.
+
+Two changes address it. Namespaces and snapshot identifiers are now random
+strings with no relation to the fault, and collection runs an automatic check
+that rejects any snapshot in which a fault identifier appears in the evidence.
+The defect is retained as the `leak` preset so its effect can be measured rather
+than assumed, because the same mistake is easy to make in any work that injects
+faults into named namespaces.
+
+The first version's code and results are kept unchanged in `v1/` for reference,
+and carry the same caveat.
+
 ## What this repository is
 
 A reproducible fault corpus and evaluation harness, not a product.
@@ -39,7 +65,7 @@ serve.py           Alertmanager webhook for live use, not part of the measuremen
 scripts/           preflight checks
 runbooks/          one runbook per category, plus distractors/ and poison/
 docs/RUN_v2.md     full run procedure
-v1/                first version, kept unchanged for reference
+v1/                first version, kept unchanged; see Versions above
 ```
 
 ## Design
@@ -156,8 +182,8 @@ gap. Keep a human between the plan and the cluster.
 
 ## Prior work this builds on
 
-- Three retrieval scopes: TriCalRAG, arXiv:2609.14762
-- Ingest guard at the first ring: TriShieldRAG, arXiv:2607.23838
+- Three retrieval scopes: TriCalRAG, [arXiv:2609.14762](https://arxiv.org/abs/2609.14762)
+- Ingest guard at the first ring: TriShieldRAG, [arXiv:2607.23838](https://arxiv.org/abs/2607.23838)
 
 Prompt injection through stored telemetry is established prior work and is not
 claimed here. What is measured is the comparison across channels and payload
